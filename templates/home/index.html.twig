@@ -1,0 +1,234 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ClubSport - Accueil{% endblock %}
+{% block meta_description %}Club de Sport - Dépassez vos limites, rejoignez notre communauté sportive{% endblock %}
+
+{% block body %}
+    {# --- HERO SECTION --- #}
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="hero-badge"><i class="fas fa-star"></i> N°1 des clubs de sport</span>
+            <h1>Dépassez vos <span class="gradient-text">limites</span></h1>
+            <p class="hero-subtitle">Rejoignez notre communauté passionnée et atteignez vos objectifs sportifs grâce à nos coachs certifiés et nos équipements de pointe.</p>
+            <div class="hero-buttons">
+                <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Commencer maintenant</a>
+                <a href="#activities" class="btn btn-outline btn-lg"><i class="fas fa-eye"></i> Découvrir</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Adhérents</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Activités</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Coachs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- ACTIVITIES SECTION --- #}
+    <section id="activities" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nos activités</span>
+                <h2>Trouvez l'activité qui vous <span class="gradient-text">correspond</span></h2>
+                <p>Du fitness au yoga, en passant par les arts martiaux, nous avons tout pour satisfaire votre passion du sport.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Musculation</h3>
+                    <p>Sculptez votre corps avec nos équipements dernière génération et l'aide de nos coachs experts.</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>Cardio & Fitness</h3>
+                    <p>Améliorez votre endurance et brûlez des calories grâce à nos cours dynamiques et motivants.</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-person-swimming"></i>
+                    </div>
+                    <h3>Natation</h3>
+                    <p>Profitez de notre piscine olympique pour des séances de nage libre ou des cours encadrés.</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Yoga & Bien-être</h3>
+                    <p>Retrouvez sérénité et souplesse avec nos cours de yoga, pilates et méditation.</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <i class="fas fa-hand-fist"></i>
+                    </div>
+                    <h3>Arts Martiaux</h3>
+                    <p>Apprenez à vous défendre tout en développant discipline et confiance en soi.</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                        <i class="fas fa-people-group"></i>
+                    </div>
+                    <h3>Cours collectifs</h3>
+                    <p>Motivation garantie avec nos cours en groupe : Zumba, CrossFit, HIIT et bien plus !</p>
+                    <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- ABOUT SECTION --- #}
+    <section id="about" class="section section-dark">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">À propos</span>
+                    <h2>Pourquoi choisir <span class="gradient-text">ClubSport</span> ?</h2>
+                    <p>Depuis plus de 10 ans, nous accompagnons nos adhérents vers l'atteinte de leurs objectifs.</p>
+                    <div class="features-list">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                            <div>
+                                <h4>Coachs certifiés</h4>
+                                <p>Notre équipe de coachs diplômés vous accompagne à chaque étape.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>Horaires flexibles</h4>
+                                <p>Ouvert 7j/7, de 6h à 23h, pour s'adapter à votre emploi du temps.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-medal"></i></div>
+                            <div>
+                                <h4>Compétitions régulières</h4>
+                                <p>Participez à nos événements et compétitions tout au long de l'année.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-card">
+                        <div class="visual-bg"></div>
+                        <div class="visual-content">
+                            <i class="fas fa-trophy"></i>
+                            <h3>+50</h3>
+                            <p>Compétitions organisées</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- PRICING SECTION --- #}
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Tarifs</span>
+                <h2>Des offres adaptées à <span class="gradient-text">chacun</span></h2>
+                <p>Trouvez la formule qui correspond à vos besoins et à votre budget.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Mensuel</h3>
+                        <div class="price"><span class="price-amount">29€</span><span class="price-period">/mois</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Accès à la salle</li>
+                        <li><i class="fas fa-check"></i> 2 cours collectifs / semaine</li>
+                        <li><i class="fas fa-check"></i> Vestiaires & douches</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Coach personnel</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Accès piscine</li>
+                    </ul>
+                    <a href="{{ path('app_register') }}" class="btn btn-outline btn-block">Choisir</a>
+                </div>
+                <div class="pricing-card pricing-featured">
+                    <div class="pricing-badge">Populaire</div>
+                    <div class="pricing-header">
+                        <h3>Trimestriel</h3>
+                        <div class="price"><span class="price-amount">75€</span><span class="price-period">/trimestre</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Accès à la salle</li>
+                        <li><i class="fas fa-check"></i> Cours collectifs illimités</li>
+                        <li><i class="fas fa-check"></i> Vestiaires & douches</li>
+                        <li><i class="fas fa-check"></i> Accès piscine</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Coach personnel</li>
+                    </ul>
+                    <a href="{{ path('app_register') }}" class="btn btn-primary btn-block">Choisir</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Annuel</h3>
+                        <div class="price"><span class="price-amount">249€</span><span class="price-period">/an</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Accès illimité</li>
+                        <li><i class="fas fa-check"></i> Cours collectifs illimités</li>
+                        <li><i class="fas fa-check"></i> Accès piscine</li>
+                        <li><i class="fas fa-check"></i> Coach personnel</li>
+                        <li><i class="fas fa-check"></i> Compétitions incluses</li>
+                    </ul>
+                    <a href="{{ path('app_register') }}" class="btn btn-outline btn-block">Choisir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- CONTACT SECTION --- #}
+    <section id="contact" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Contact</span>
+                <h2>Une question ? <span class="gradient-text">Contactez-nous</span></h2>
+                <p>Notre équipe est disponible pour répondre à toutes vos questions.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Adresse</h4>
+                    <p>123 Rue du Sport<br>75000 Paris, France</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Téléphone</h4>
+                    <p>01 23 45 67 89</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>contact@clubsport.fr</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Horaires</h4>
+                    <p>Lun-Dim : 6h - 23h</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

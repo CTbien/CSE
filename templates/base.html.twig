@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}GestSport{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body class="app-layout">
+        {# --- SIDEBAR --- #}
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ path('app_dashboard') }}" class="sidebar-brand">
+                    <i class="fas fa-trophy"></i> GestSport
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ path('app_dashboard') }}" class="sidebar-link {% if app.request.get('_route') == 'app_dashboard' %}active{% endif %}">
+                    <i class="fas fa-th-large"></i> Tableau de bord
+                </a>
+                {% if app.user.club %}
+                <a href="{{ path('app_club_show', {id: app.user.club.id}) }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_show' %}active{% endif %}">
+                    <i class="fas fa-shield-alt"></i> Mon club
+                </a>
+                {% elseif app.user.grade and app.user.grade.category == 'administration' %}
+                <a href="{{ path('app_club_create') }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_create' %}active{% endif %}">
+                    <i class="fas fa-plus-circle"></i> Créer un club
+                </a>
+                {% endif %}
+                {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin') }}" class="sidebar-link">
+                    <i class="fas fa-cog"></i> Administration
+                </a>
+                {% endif %}
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <span class="sidebar-user-name">{{ app.user.firstName ?? app.user.email }}</span>
+                        <span class="sidebar-user-role">
+                            {% if is_granted('ROLE_ADMIN') %}Admin
+                            {% elseif is_granted('ROLE_COACH') %}Animateur
+                            {% else %}Sportif{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <a href="{{ path('app_logout') }}" class="sidebar-link logout-link">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
+        </aside>
+
+        {# --- MAIN CONTENT --- #}
+        <main class="main-content">
+            <header class="topbar">
+                <h1 class="page-title">{% block page_title %}Tableau de bord{% endblock %}</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-user">
+                        <i class="fas fa-user-circle"></i> {{ app.user.email }}
+                    </span>
+                </div>
+            </header>
+            <div class="content">
+                {% block body %}{% endblock %}
+            </div>
+        </main>
+    </body>
+</html>

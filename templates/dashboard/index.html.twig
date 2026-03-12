@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - GestSport{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome">
+    <h2>Bienvenue, {{ app.user.firstName ?? app.user.email }} 👋</h2>
+    <p>Voici un aperçu de votre espace de gestion.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">--</span>
+            <span class="stat-label">Adhérents</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-running"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">--</span>
+            <span class="stat-label">Activités</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-trophy"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">--</span>
+            <span class="stat-label">Compétitions</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">--</span>
+            <span class="stat-label">Sessions</span>
+        </div>
+    </div>
+</div>
+
+<div class="section-grid">
+    <div class="section-card">
+        <h3><i class="fas fa-bullseye"></i> Accès rapides</h3>
+        <div class="quick-links">
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin') }}" class="quick-link">
+                    <i class="fas fa-cog"></i> Gestion complète (Admin)
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="section-card">
+        <h3><i class="fas fa-bell"></i> Informations</h3>
+        <p class="empty-state">Aucune notification pour le moment.</p>
+    </div>
+</div>
+{% endblock %}

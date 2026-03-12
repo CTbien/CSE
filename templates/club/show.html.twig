@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ club.name }} - GestSport{% endblock %}
+{% block page_title %}{{ club.name }}{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome">
+    <h2>{{ club.name }} <span class="badge">{{ club.sport }}</span></h2>
+    <p>{{ club.description ?? 'Aucune description.' }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-user-tie"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">{{ club.president.firstName ?? club.president.email }}</span>
+            <span class="stat-label">Président</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">{{ club.members|length }}</span>
+            <span class="stat-label">Membres</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-calendar"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">{{ club.dateCreation|date('d/m/Y') }}</span>
+            <span class="stat-label">Créé le</span>
+        </div>
+    </div>
+</div>
+
+<div class="section-card">
+    <h3><i class="fas fa-users"></i> Membres du club</h3>
+    {% if club.members|length > 0 %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in club.members %}
+                <tr>
+                    <td>{{ member.firstName }} {{ member.lastName }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.grade ?? '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty-state">Aucun membre pour le moment.</p>
+    {% endif %}
+</div>
+{% endblock %}
