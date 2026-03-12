@@ -22,7 +22,7 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Club');
+            ->setTitle('CSE');
     }
 
     public function configureMenuItems(): iterable
