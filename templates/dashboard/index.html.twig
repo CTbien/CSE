@@ -13,29 +13,29 @@
     <div class="stat-card">
         <div class="stat-icon blue"><i class="fas fa-users"></i></div>
         <div class="stat-info">
-            <span class="stat-value">--</span>
-            <span class="stat-label">Adhérents</span>
+            <span class="stat-value">{{ stats.total_members }}</span>
+            <span class="stat-label">Membres du club</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="stat-info">
+            <span class="stat-value">{{ stats.trainers }}</span>
+            <span class="stat-label">Entraîneurs</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon green"><i class="fas fa-running"></i></div>
         <div class="stat-info">
-            <span class="stat-value">--</span>
-            <span class="stat-label">Activités</span>
+            <span class="stat-value">{{ stats.athletes }}</span>
+            <span class="stat-label">Sportifs</span>
         </div>
     </div>
     <div class="stat-card">
-        <div class="stat-icon purple"><i class="fas fa-trophy"></i></div>
+        <div class="stat-icon purple"><i class="fas fa-bullseye"></i></div>
         <div class="stat-info">
-            <span class="stat-value">--</span>
-            <span class="stat-label">Compétitions</span>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
-        <div class="stat-info">
-            <span class="stat-value">--</span>
-            <span class="stat-label">Sessions</span>
+            <span class="stat-value">{{ stats.goals }}</span>
+            <span class="stat-label">Objectifs en cours</span>
         </div>
     </div>
 </div>
@@ -44,9 +44,19 @@
     <div class="section-card">
         <h3><i class="fas fa-bullseye"></i> Accès rapides</h3>
         <div class="quick-links">
+            {% if app.user.club %}
+                <a href="{{ path('app_club_show', {id: app.user.club.id}) }}" class="quick-link">
+                    <i class="fas fa-shield-alt"></i> Espace Club
+                </a>
+            {% elseif app.user.grade and app.user.grade.category == 'administration' %}
+                <a href="{{ path('app_club_create') }}" class="quick-link">
+                    <i class="fas fa-plus-circle"></i> Créer un club
+                </a>
+            {% endif %}
+            
             {% if is_granted('ROLE_ADMIN') %}
                 <a href="{{ path('admin') }}" class="quick-link">
-                    <i class="fas fa-cog"></i> Gestion complète (Admin)
+                    <i class="fas fa-cog"></i> Administration globale
                 </a>
             {% endif %}
         </div>

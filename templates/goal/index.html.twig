@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Objectifs - {{ club.name }}{% endblock %}
+{% block page_title %}Objectifs Sportifs{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2>Objectifs de {{ club.name }} <i class="fas fa-bullseye"></i></h2>
+        <p>Suivi des objectifs assignés aux sportifs du club.</p>
+    </div>
+    {% if app.user.grade and app.user.grade.category in ['administration', 'entraineur'] %}
+    <div>
+        <a href="{{ path('app_club_goal_create') }}" class="btn-primary">
+            <i class="fas fa-plus"></i> Nouvel Objectif
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="section-grid" style="grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));">
+    {% for goal in goals %}
+        <div class="section-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <h3 style="margin-bottom: 0;">{{ goal.title }}</h3>
+                <span class="badge" style="
+                    {% if goal.status == 'En cours' %}background: #3b82f6;
+                    {% elseif goal.status == 'Atteint' %}background: #22c55e;
+                    {% else %}background: #ef4444;{% endif %}
+                ">{{ goal.status }}</span>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+                <strong>Assigné à :</strong> {{ goal.athlete.firstName }} {{ goal.athlete.lastName }}<br>
+                <strong>Par :</strong> {{ goal.author.firstName }} {{ goal.author.lastName }}<br>
+                <small>{{ goal.createdAt|date('d/m/Y') }}</small>
+            </p>
+            
+            {% if goal.description %}
+            <div style="background: var(--bg); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px;">
+                {{ goal.description|nl2br }}
+            </div>
+            {% endif %}
+
+            {% set can_update = (app.user.grade and app.user.grade.category in ['administration', 'entraineur']) or app.user == goal.athlete %}
+            
+            {% if can_update %}
+            <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: auto;">
+                <form action="{{ path('app_club_goal_update_status', {id: goal.id}) }}" method="POST" style="display: flex; gap: 10px; align-items: center;">
+                    <select name="status" class="app-form" style="margin-bottom: 0; padding: 6px 10px; width: auto; flex: 1;">
+                        <option value="En cours" {% if goal.status == 'En cours' %}selected{% endif %}>En cours</option>
+                        <option value="Atteint" {% if goal.status == 'Atteint' %}selected{% endif %}>Atteint</option>
+                        <option value="Non atteint" {% if goal.status == 'Non atteint' %}selected{% endif %}>Non atteint</option>
+                    </select>
+                    <button type="submit" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;">
+                        Modifier
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div style="grid-column: 1 / -1;">
+            <p class="empty-state">Aucun objectif n'a encore été défini pour le club.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

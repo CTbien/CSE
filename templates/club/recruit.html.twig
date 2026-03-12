@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Attribuer un rôle - {{ club.name }}{% endblock %}
+{% block page_title %}Validation du recrutement{% endblock %}
+
+{% block body %}
+<div class="section-card" style="max-width: 600px;">
+    <h3><i class="fas fa-user-plus"></i> Recruter {{ recruit.firstName }} {{ recruit.lastName }}</h3>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Veuillez définir son grade global et son rôle spécifique au sein du club <strong>{{ club.name }}</strong>.</p>
+
+    {{ form_start(form, { attr: { class: 'app-form' } }) }}
+        {{ form_row(form.grade) }}
+        {{ form_row(form.clubRole) }}
+
+        <div style="margin-top: 24px; display: flex; gap: 10px;">
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-check"></i> Confirmer le recrutement
+            </button>
+            <a href="{{ path('app_club_invite') }}" class="btn-primary" style="background: var(--text-muted);">
+                Annuler
+            </a>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

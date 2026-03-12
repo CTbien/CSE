@@ -28,6 +28,9 @@
                 <a href="{{ path('app_club_show', {id: app.user.club.id}) }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_show' %}active{% endif %}">
                     <i class="fas fa-shield-alt"></i> Mon club
                 </a>
+                <a href="{{ path('app_club_goals') }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_goals' %}active{% endif %}">
+                    <i class="fas fa-bullseye"></i> Objectifs
+                </a>
                 {% elseif app.user.grade and app.user.grade.category == 'administration' %}
                 <a href="{{ path('app_club_create') }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_create' %}active{% endif %}">
                     <i class="fas fa-plus-circle"></i> Créer un club

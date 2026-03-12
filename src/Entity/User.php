@@ -90,6 +90,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\JoinColumn(nullable: true)]
     private ?Club $club = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $clubRole = null;
+
     /**
      * @var Collection<int, Subscription>
      */
@@ -377,6 +380,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setGrade(?Grade $grade): static
     {
         $this->grade = $grade;
+        return $this;
+    }
+
+    public function getClubRole(): ?string
+    {
+        return $this->clubRole;
+    }
+
+    public function setClubRole(?string $clubRole): static
+    {
+        $this->clubRole = $clubRole;
         return $this;
     }
 

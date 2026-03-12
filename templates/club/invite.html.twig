@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recruter un membre - {{ club.name }}{% endblock %}
+{% block page_title %}Recruter un membre{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome">
+    <h2>Recherche de membres <i class="fas fa-search"></i></h2>
+    <p>Sélectionnez un utilisateur sans club pour l'ajouter à <strong>{{ club.name }}</strong>.</p>
+</div>
+
+<div class="section-card">
+    <div style="margin-bottom: 20px;">
+        <input type="text" id="userSearch" class="search-input" placeholder="Chercher par nom ou email..." style="width: 100%; max-width: 400px; padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
+    </div>
+
+    {% if users|length > 0 %}
+        <table class="data-table" id="usersTable">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Grade actuel</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for recruit in users %}
+                <tr class="user-row">
+                    <td><strong>{{ recruit.firstName }} {{ recruit.lastName }}</strong></td>
+                    <td>{{ recruit.email }}</td>
+                    <td><span class="badge">{{ recruit.grade ?? 'Aucun' }}</span></td>
+                    <td style="text-align: right;">
+                        <a href="{{ path('app_club_recruit', {id: recruit.id}) }}" class="btn-primary" style="padding: 6px 14px; font-size: 0.85rem;">
+                            <i class="fas fa-user-plus"></i> Inviter
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty-state">Tous les utilisateurs inscrits ont déjà un club.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('userSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const term = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('.user-row');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(term)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}
