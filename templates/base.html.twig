@@ -28,6 +28,9 @@
                 <a href="{{ path('app_club_show', {id: app.user.club.id}) }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_show' %}active{% endif %}">
                     <i class="fas fa-shield-alt"></i> Mon club
                 </a>
+                <a href="{{ path('app_club_events') }}" class="sidebar-link {% if 'app_club_event' in app.request.get('_route') %}active{% endif %}">
+                    <i class="fas fa-calendar-alt"></i> Événements
+                </a>
                 <a href="{{ path('app_club_goals') }}" class="sidebar-link {% if app.request.get('_route') == 'app_club_goals' %}active{% endif %}">
                     <i class="fas fa-bullseye"></i> Objectifs
                 </a>

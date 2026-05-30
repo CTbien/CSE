@@ -90,8 +90,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\JoinColumn(nullable: true)]
     private ?Club $club = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $clubRole = null;
+    #[ORM\ManyToOne(targetEntity: SubGrade::class, inversedBy: 'users')]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?SubGrade $subGrade = null;
 
     /**
      * @var Collection<int, Subscription>
@@ -383,14 +384,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getClubRole(): ?string
+    public function getSubGrade(): ?SubGrade
     {
-        return $this->clubRole;
+        return $this->subGrade;
     }
 
-    public function setClubRole(?string $clubRole): static
+    public function setSubGrade(?SubGrade $subGrade): static
     {
-        $this->clubRole = $clubRole;
+        $this->subGrade = $subGrade;
         return $this;
     }
 

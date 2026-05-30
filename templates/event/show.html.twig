@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }} - {{ club.name }}{% endblock %}
+{% block page_title %}Détail de l'événement{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome" style="display: flex; justify-content: space-between; align-items: flex-start;">
+    <div>
+        <span class="badge" style="margin-bottom: 10px; display: inline-block;">{{ event.type }}</span>
+        <h2>{{ event.title }}</h2>
+        <p style="color: var(--text-muted);">
+            <i class="fas fa-clock"></i> {{ event.dateStart|date('d/m/Y à H:i') }} | 
+            <i class="fas fa-map-marker-alt"></i> {{ event.location ?? 'Non défini' }}
+        </p>
+    </div>
+    <a href="{{ path('app_club_events') }}" class="btn-primary" style="background: var(--text-muted);">
+        <i class="fas fa-arrow-left"></i> Retour au calendrier
+    </a>
+</div>
+
+{% if event.description %}
+<div class="section-card" style="margin-bottom: 24px;">
+    <h3><i class="fas fa-info-circle"></i> Description</h3>
+    <p>{{ event.description|nl2br }}</p>
+</div>
+{% endif %}
+
+<div class="section-card">
+    <h3><i class="fas fa-clipboard-list"></i> Liste des présences</h3>
+    
+    <div style="display: flex; gap: 16px; margin-bottom: 20px;">
+        <span class="badge" style="background: #22c55e;"><i class="fas fa-check"></i> Présents : {{ event.attendances|filter(a => a.status == 'Présent')|length }}</span>
+        <span class="badge" style="background: #ef4444;"><i class="fas fa-times"></i> Absents : {{ event.attendances|filter(a => a.status == 'Absent')|length }}</span>
+        <span class="badge" style="background: #9ca3af;"><i class="fas fa-question"></i> En attente : {{ event.attendances|filter(a => a.status == 'En attente')|length }}</span>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Membre</th>
+                <th>Rôle</th>
+                <th>Statut</th>
+                <th>Motif (Si absent)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for attendance in event.attendances %}
+            <tr>
+                <td><strong>{{ attendance.user.firstName }} {{ attendance.user.lastName }}</strong></td>
+                <td>{{ attendance.user.subGrade.name ?? attendance.user.grade ?? '—' }}</td>
+                <td>
+                    <span class="badge" style="
+                        {% if attendance.status == 'Présent' %}background: #22c55e;
+                        {% elseif attendance.status == 'Absent' %}background: #ef4444;
+                        {% else %}background: #9ca3af;{% endif %}
+                    ">{{ attendance.status }}</span>
+                </td>
+                <td style="color: var(--text-muted); font-size: 0.9rem;">
+                    {{ attendance.reason ?? '—' }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

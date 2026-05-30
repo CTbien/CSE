@@ -87,7 +87,7 @@ class ClubController extends AbstractController
             return $this->redirectToRoute('app_club_invite');
         }
 
-        $form = $this->createForm(\App\Form\RecruitMemberType::class, $recruit);
+        $form = $this->createForm(\App\Form\RecruitMemberType::class, $recruit, ['club' => $club]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -128,7 +128,7 @@ class ClubController extends AbstractController
 
         if ($this->isCsrfTokenValid('remove'.$member->getId(), $request->request->get('_token'))) {
             $member->setClub(null);
-            $member->setClubRole(null);
+            $member->setSubGrade(null);
             $em->flush();
             $this->addFlash('success', $member->getFirstName() . ' a été retiré du club.');
         }

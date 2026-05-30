@@ -6,7 +6,8 @@ use App\Entity\Grade;
 use App\Entity\User;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
+use App\Entity\SubGrade;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -22,10 +23,17 @@ class RecruitMemberType extends AbstractType
                 'placeholder' => 'Choisir un grade',
                 'required' => true,
             ])
-            ->add('clubRole', TextType::class, [
-                'label' => 'Rôle interne dans le club (ex: Trésorier, Head Coach)',
+            ->add('subGrade', EntityType::class, [
+                'class' => SubGrade::class,
+                'choice_label' => 'name',
+                'label' => 'Sous-grade spécifique au club',
                 'required' => false,
-                'attr' => ['placeholder' => 'Optionnel'],
+                'placeholder' => 'Aucun',
+                'query_builder' => function (EntityRepository $er) use ($options) {
+                    return $er->createQueryBuilder('s')
+                        ->where('s.club = :club')
+                        ->setParameter('club', $options['club']);
+                },
             ])
         ;
     }
@@ -34,6 +42,7 @@ class RecruitMemberType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'club' => null,
         ]);
     }
 }

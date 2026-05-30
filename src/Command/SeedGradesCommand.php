@@ -26,22 +26,9 @@ class SeedGradesCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $grades = [
-            // Administration
-            ['name' => 'Président', 'category' => Grade::CATEGORY_ADMINISTRATION, 'description' => 'Président de l\'association'],
-            ['name' => 'Vice-Président', 'category' => Grade::CATEGORY_ADMINISTRATION, 'description' => 'Vice-président de l\'association'],
-            ['name' => 'Secrétaire', 'category' => Grade::CATEGORY_ADMINISTRATION, 'description' => 'Secrétaire de l\'association'],
-            ['name' => 'Trésorier', 'category' => Grade::CATEGORY_ADMINISTRATION, 'description' => 'Trésorier de l\'association'],
-
-            // Entraîneurs
-            ['name' => 'Coach Principal', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Entraîneur principal (Head Coach)'],
-            ['name' => 'Coach Offensif', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Entraîneur spécialisé en attaque'],
-            ['name' => 'Coach Défensif', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Entraîneur spécialisé en défense'],
-            ['name' => 'Coordinateur', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Coordinateur des entraînements'],
-            ['name' => 'Coach DB', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Coach des defensive backs'],
-
-            // Adhérents
-            ['name' => 'Athlète', 'category' => Grade::CATEGORY_ADHERENT, 'description' => 'Membre sportif / joueur'],
-            ['name' => 'Capitaine', 'category' => Grade::CATEGORY_ADHERENT, 'description' => 'Capitaine de l\'équipe'],
+            ['name' => 'Administration', 'category' => Grade::CATEGORY_ADMINISTRATION, 'description' => 'Membres du bureau (Président, Trésorier, etc.)'],
+            ['name' => 'Entraîneur', 'category' => Grade::CATEGORY_ENTRAINEUR, 'description' => 'Membres du staff sportif'],
+            ['name' => 'Adhérent', 'category' => Grade::CATEGORY_ADHERENT, 'description' => 'Joueurs et autres membres sportifs'],
         ];
 
         $existing = $this->em->getRepository(Grade::class)->findAll();

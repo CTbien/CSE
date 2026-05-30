@@ -40,9 +40,16 @@ class Club
     #[ORM\OneToMany(targetEntity: User::class, mappedBy: 'club')]
     private Collection $members;
 
+    /**
+     * @var Collection<int, SubGrade>
+     */
+    #[ORM\OneToMany(targetEntity: SubGrade::class, mappedBy: 'club', orphanRemoval: true)]
+    private Collection $subGrades;
+
     public function __construct()
     {
         $this->members = new ArrayCollection();
+        $this->subGrades = new ArrayCollection();
         $this->dateCreation = new \DateTime();
     }
 
@@ -146,6 +153,36 @@ class Club
                 $user->setClub(null);
             }
         }
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, SubGrade>
+     */
+    public function getSubGrades(): Collection
+    {
+        return $this->subGrades;
+    }
+
+    public function addSubGrade(SubGrade $subGrade): static
+    {
+        if (!$this->subGrades->contains($subGrade)) {
+            $this->subGrades->add($subGrade);
+            $subGrade->setClub($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSubGrade(SubGrade $subGrade): static
+    {
+        if ($this->subGrades->removeElement($subGrade)) {
+            // set the owning side to null (unless already changed)
+            if ($subGrade->getClub() === $this) {
+                $subGrade->setClub(null);
+            }
+        }
+
         return $this;
     }
 }

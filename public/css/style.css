@@ -13,11 +13,15 @@
     --text-muted: #64748b;
     --border: #e2e8f0;
     --radius: 10px;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-*, *::before, *::after {
-    margin: 0; padding: 0; box-sizing: border-box;
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -27,8 +31,14 @@ body {
     line-height: 1.6;
 }
 
-a { text-decoration: none; color: inherit; }
-ul { list-style: none; }
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
 
 /* ===========================
    App Layout (sidebar + main)
@@ -54,7 +64,7 @@ ul { list-style: none; }
 
 .sidebar-header {
     padding: 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .sidebar-brand {
@@ -66,7 +76,9 @@ ul { list-style: none; }
     gap: 8px;
 }
 
-.sidebar-brand i { color: var(--primary); }
+.sidebar-brand i {
+    color: var(--primary);
+}
 
 .sidebar-nav {
     flex: 1;
@@ -88,7 +100,7 @@ ul { list-style: none; }
 }
 
 .sidebar-link:hover {
-    background: rgba(255,255,255,0.06);
+    background: rgba(255, 255, 255, 0.06);
     color: #fff;
 }
 
@@ -97,11 +109,14 @@ ul { list-style: none; }
     color: #fff;
 }
 
-.sidebar-link i { width: 18px; text-align: center; }
+.sidebar-link i {
+    width: 18px;
+    text-align: center;
+}
 
 .sidebar-footer {
     padding: 16px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .sidebar-user {
@@ -111,7 +126,7 @@ ul { list-style: none; }
     padding: 8px 0 12px;
 }
 
-.sidebar-user > i {
+.sidebar-user>i {
     font-size: 1.6rem;
     color: var(--sidebar-text);
 }
@@ -135,7 +150,7 @@ ul { list-style: none; }
 }
 
 .logout-link:hover {
-    background: rgba(248,113,113,0.1) !important;
+    background: rgba(248, 113, 113, 0.1) !important;
 }
 
 /* --- Main content --- */
@@ -165,7 +180,9 @@ ul { list-style: none; }
     color: var(--text-muted);
 }
 
-.topbar-user i { margin-right: 4px; }
+.topbar-user i {
+    margin-right: 4px;
+}
 
 .content {
     padding: 28px;
@@ -221,10 +238,21 @@ ul { list-style: none; }
     flex-shrink: 0;
 }
 
-.stat-icon.blue { background: #3b82f6; }
-.stat-icon.green { background: #22c55e; }
-.stat-icon.purple { background: #8b5cf6; }
-.stat-icon.orange { background: #f59e0b; }
+.stat-icon.blue {
+    background: #3b82f6;
+}
+
+.stat-icon.green {
+    background: #22c55e;
+}
+
+.stat-icon.purple {
+    background: #8b5cf6;
+}
+
+.stat-icon.orange {
+    background: #f59e0b;
+}
 
 .stat-value {
     display: block;
@@ -263,7 +291,9 @@ ul { list-style: none; }
     gap: 8px;
 }
 
-.section-card h3 i { color: var(--primary); }
+.section-card h3 i {
+    color: var(--primary);
+}
 
 .empty-state {
     color: var(--text-muted);
@@ -333,7 +363,7 @@ ul { list-style: none; }
 .app-form select:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     background: #fff;
 }
 
@@ -353,7 +383,9 @@ ul { list-style: none; }
     transition: background 0.2s;
 }
 
-.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
 
 /* ===========================
    Data table
@@ -379,7 +411,9 @@ ul { list-style: none; }
     letter-spacing: 0.5px;
 }
 
-.data-table tr:hover { background: #f8fafc; }
+.data-table tr:hover {
+    background: #f8fafc;
+}
 
 /* ===========================
    Badge
@@ -422,13 +456,31 @@ ul { list-style: none; }
    Responsive
    =========================== */
 @media (max-width: 768px) {
-    .sidebar { width: 60px; }
+    .sidebar {
+        width: 60px;
+    }
+
     .sidebar-brand span,
     .sidebar-link span,
     .sidebar-user-name,
-    .sidebar-user-role { display: none; }
-    .main-content { margin-left: 60px; }
-    .sidebar-nav { padding: 12px 4px; }
-    .sidebar-link { justify-content: center; padding: 12px; }
-    .sidebar-link i { width: auto; }
+    .sidebar-user-role {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 60px;
+    }
+
+    .sidebar-nav {
+        padding: 12px 4px;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .sidebar-link i {
+        width: auto;
+    }
 }

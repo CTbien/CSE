@@ -62,8 +62,8 @@
                     <td>{{ member.email }}</td>
                     <td>
                         {{ member.grade ?? '—' }}
-                        {% if member.clubRole %}
-                            <br><small style="color: var(--text-muted);">{{ member.clubRole }}</small>
+                        {% if member.subGrade %}
+                            <br><small style="color: var(--text-muted);">{{ member.subGrade.name }}</small>
                         {% endif %}
                     </td>
                     {% if app.user == club.president %}

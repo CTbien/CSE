@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Repository\UserRepository;
 use App\Repository\GoalRepository;
+use App\Repository\EventRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -11,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'app_dashboard')]
-    public function index(GoalRepository $goalRepository): Response
+    public function index(GoalRepository $goalRepository, EventRepository $eventRepository): Response
     {
         $user = $this->getUser();
         $club = $user ? $user->getClub() : null;
@@ -42,11 +43,25 @@ class DashboardController extends AbstractController
                 'status' => 'En cours'
             ]);
             $stats['goals'] = $activeGoals;
+
+            // Get upcoming events
+            $upcomingEvents = $eventRepository->createQueryBuilder('e')
+                ->where('e.club = :club')
+                ->andWhere('e.dateStart >= :now')
+                ->setParameter('club', $club)
+                ->setParameter('now', new \DateTime())
+                ->orderBy('e.dateStart', 'ASC')
+                ->setMaxResults(3)
+                ->getQuery()
+                ->getResult();
+        } else {
+            $upcomingEvents = [];
         }
 
         return $this->render('dashboard/index.html.twig', [
             'stats' => $stats,
             'club' => $club,
+            'upcomingEvents' => $upcomingEvents,
         ]);
     }
 }

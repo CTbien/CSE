@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un événement - {{ club.name }}{% endblock %}
+{% block page_title %}Nouvel Événement{% endblock %}
+
+{% block body %}
+<div class="section-card" style="max-width: 600px;">
+    <h3><i class="fas fa-calendar-plus"></i> Organiser une session</h3>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Programme un entraînement, match ou réunion. Tous les membres recevront l'invitation automatiquement.</p>
+
+    {{ form_start(form, { attr: { class: 'app-form' } }) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.type) }}
+        {{ form_row(form.dateStart) }}
+        {{ form_row(form.location) }}
+        {{ form_row(form.description) }}
+
+        <div style="margin-top: 24px; display: flex; gap: 10px;">
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-check"></i> Créer et Inviter
+            </button>
+            <a href="{{ path('app_club_events') }}" class="btn-primary" style="background: var(--text-muted);">
+                Annuler
+            </a>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

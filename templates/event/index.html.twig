@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements - {{ club.name }}{% endblock %}
+{% block page_title %}Calendrier & Présences{% endblock %}
+
+{% block body %}
+<div class="dashboard-welcome" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2>Prochains événements <i class="fas fa-calendar-alt"></i></h2>
+        <p>Planning du club <strong>{{ club.name }}</strong></p>
+    </div>
+    {% if app.user.grade and app.user.grade.category in ['administration', 'entraineur'] %}
+    <div>
+        <a href="{{ path('app_club_event_create') }}" class="btn-primary">
+            <i class="fas fa-plus"></i> Nouvel Événement
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="section-grid" style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));">
+    {% for event in events %}
+        <div class="section-card" style="display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <h3 style="margin-bottom: 0;">{{ event.title }}</h3>
+                <span class="badge" style="
+                    {% if event.type == 'Entraînement' %}background: #3b82f6;
+                    {% elseif event.type == 'Match' %}background: #22c55e;
+                    {% else %}background: #f59e0b;{% endif %}
+                ">{{ event.type }}</span>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+                <i class="fas fa-clock"></i> {{ event.dateStart|date('d/m/Y à H:i') }}<br>
+                {% if event.location %}<i class="fas fa-map-marker-alt"></i> {{ event.location }}<br>{% endif %}
+            </p>
+
+            {% set my_attendance = null %}
+            {% for attendance in event.attendances %}
+                {% if attendance.user == app.user %}
+                    {% set my_attendance = attendance %}
+                {% endif %}
+            {% endfor %}
+
+            <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;">
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.85rem; font-weight: bold; color: var(--text-muted);">Ma présence :</span>
+                    {% if my_attendance and my_attendance.status != 'En attente' %}
+                        <span class="badge" style="
+                            {% if my_attendance.status == 'Présent' %}background: #22c55e;
+                            {% else %}background: #ef4444;{% endif %}
+                        ">{{ my_attendance.status }}</span>
+                    {% else %}
+                        <span class="badge" style="background: #9ca3af;">À confirmer</span>
+                    {% endif %}
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <form action="{{ path('app_club_event_attendance', {id: event.id}) }}" method="POST" style="flex: 1;">
+                        <input type="hidden" name="status" value="Présent">
+                        <button type="submit" class="btn-primary" style="width: 100%; background: #22c55e; padding: 6px; font-size: 0.85rem;">
+                            <i class="fas fa-check"></i> Présent
+                        </button>
+                    </form>
+                    
+                    <button type="button" class="btn-primary" onclick="document.getElementById('absence-form-{{ event.id }}').style.display='block'" style="flex: 1; background: #ef4444; padding: 6px; font-size: 0.85rem;">
+                        <i class="fas fa-times"></i> Absent
+                    </button>
+                </div>
+
+                <form id="absence-form-{{ event.id }}" action="{{ path('app_club_event_attendance', {id: event.id}) }}" method="POST" style="display: none; margin-top: 8px;">
+                    <input type="hidden" name="status" value="Absent">
+                    <input type="text" name="reason" placeholder="Motif d'absence..." required class="search-input" style="width: 100%; padding: 6px; font-size: 0.85rem; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 6px;">
+                    <button type="submit" class="btn-primary" style="width: 100%; background: #ef4444; padding: 6px; font-size: 0.85rem;">Confirmer l'absence</button>
+                </form>
+
+                {% if app.user.grade and app.user.grade.category in ['administration', 'entraineur'] %}
+                <a href="{{ path('app_club_event_show', {id: event.id}) }}" style="text-align: center; font-size: 0.85rem; color: var(--primary); margin-top: 8px;">
+                    <i class="fas fa-list-ul"></i> Voir tous les participants
+                </a>
+                {% endif %}
+
+            </div>
+        </div>
+    {% else %}
+        <div style="grid-column: 1 / -1;">
+            <p class="empty-state">Aucun événement n'est programmé pour le moment.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

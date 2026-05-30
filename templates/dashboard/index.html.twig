@@ -59,11 +59,27 @@
                     <i class="fas fa-cog"></i> Administration globale
                 </a>
             {% endif %}
-        </div>
-    </div>
-    <div class="section-card">
-        <h3><i class="fas fa-bell"></i> Informations</h3>
-        <p class="empty-state">Aucune notification pour le moment.</p>
+        {% if upcomingEvents is defined and upcomingEvents|length > 0 %}
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                {% for event in upcomingEvents %}
+                    <div style="padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="badge" style="font-size: 0.75rem; padding: 2px 6px; margin-bottom: 4px; display: inline-block;
+                                {% if event.type == 'Entraînement' %}background: #3b82f6;
+                                {% elseif event.type == 'Match' %}background: #22c55e;
+                                {% else %}background: #f59e0b;{% endif %}
+                            ">{{ event.type }}</span>
+                            <h4 style="margin: 0; font-size: 0.95rem;">{{ event.title }}</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-clock"></i> {{ event.dateStart|date('d/m à H:i') }}</span>
+                        </div>
+                        <a href="{{ path('app_club_event_show', {id: event.id}) }}" class="btn-primary" style="padding: 6px 10px; font-size: 0.8rem;">Voir</a>
+                    </div>
+                {% endfor %}
+            </div>
+            <a href="{{ path('app_club_events') }}" style="display: block; margin-top: 12px; font-size: 0.85rem; color: var(--primary); text-align: center;">Voir tout le calendrier <i class="fas fa-arrow-right"></i></a>
+        {% else %}
+            <p class="empty-state">Aucun événement n'est programmé pour le moment.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
